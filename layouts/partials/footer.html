@@ -1,6 +1,8 @@
 <footer class="site-footer">
+  {{- $brandName := .Site.Params.header.title.name | default .Site.Title -}}
+  {{- $authorName := .Site.Params.author.name | default .Site.Title -}}
   <div class="site-footer__inner">
     <p>Powered by <a href="https://gohugo.io/">Hugo</a></p>
-    <p class="site-footer__copyright">© 2022–{{ now.Year }} {{ .Site.Params.author.name | default .Site.Title }}</p>
+    <p class="site-footer__copyright">© 2022–{{ now.Year }} {{ $brandName }} | {{ $authorName }}</p>
   </div>
 </footer>

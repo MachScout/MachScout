@@ -3,7 +3,7 @@
 .site-header__inner { display: flex; align-items: center; gap: 1rem; min-height: 4.25rem; }
 .site-brand { display: inline-flex; align-items: center; gap: 0.65rem; color: inherit; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
 .site-brand__logo { width: 2.5rem; height: 2.5rem; object-fit: contain; }
-.site-brand__name { white-space: nowrap; }
+.site-brand__name { white-space: nowrap; font-family: var(--font-brand); font-size: 0.96em; font-weight: 400; letter-spacing: 0.035em; }
 .site-nav-toggle { display: none; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .site-nav { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
 .site-nav__list { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; }

@@ -1,4 +1,4 @@
 +++
-title = "Dmytro Hladkyi"
-description = "Notes on Apple platforms, macOS internals, smart homes, electronics, and engineering practice by Dmytro Hladkyi."
+title = "MachScout | Dmytro Hladkyi"
+description = "Personal technical blog by Dmytro Hladkyi: macOS engineering, security research, system internals, smart homes, and electronics."
 +++

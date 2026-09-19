@@ -14,6 +14,9 @@ test -f "$output_dir/index.html"
 test -f "$output_dir/posts/index.html"
 test -f "$output_dir/about/index.html"
 test -f "$output_dir/index.xml"
+grep -F '<title>MachScout | Dmytro Hladkyi</title>' "$output_dir/index.html" >/dev/null
+grep -F 'meta name=description content="Personal technical blog by Dmytro Hladkyi: macOS engineering, security research, system internals, smart homes, and electronics."' "$output_dir/index.html" >/dev/null
+grep -F 'fonts.googleapis.com/css2?family=Cinzel:wght@400' "$output_dir/index.html" >/dev/null
 grep -F '<h1>Posts</h1>' "$output_dir/posts/index.html" >/dev/null
 grep -F '<h1>Tags</h1>' "$output_dir/tags/index.html" >/dev/null
 grep -F '<h1>Categories</h1>' "$output_dir/categories/index.html" >/dev/null

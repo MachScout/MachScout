@@ -25,7 +25,7 @@ build_instagram_fixture() {
 
 if [ "${THEME_DISCOVERY_FOCUS:-}" = "metadata" ]; then
   build_metadata_fixture
-  assert_contains "$metadata_output_dir/posts/metadata-less/index.html" '<meta name="description" content="Notes on Apple platforms, macOS internals, smart homes, electronics, and engineering practice by Dmytro Hladkyi.">'
+  assert_contains "$metadata_output_dir/posts/metadata-less/index.html" '<meta name="description" content="Personal technical blog by Dmytro Hladkyi: macOS engineering, security research, system internals, smart homes, and electronics.">'
   assert_not_contains "$metadata_output_dir/posts/metadata-less/index.html" '<meta name="description" content="BODY-CONTENT-MUST-NOT-BECOME-METADATA">'
   exit 0
 fi
@@ -56,7 +56,7 @@ assert_contains "$output_dir/posts/local-article/index.html" 'Mermaid diagram so
 assert_contains "$output_dir/posts/local-article/index.html" 'A &lt; B'
 
 build_metadata_fixture
-assert_contains "$metadata_output_dir/posts/metadata-less/index.html" '<meta name="description" content="Notes on Apple platforms, macOS internals, smart homes, electronics, and engineering practice by Dmytro Hladkyi.">'
+assert_contains "$metadata_output_dir/posts/metadata-less/index.html" '<meta name="description" content="Personal technical blog by Dmytro Hladkyi: macOS engineering, security research, system internals, smart homes, and electronics.">'
 assert_not_contains "$metadata_output_dir/posts/metadata-less/index.html" '<meta name="description" content="BODY-CONTENT-MUST-NOT-BECOME-METADATA">'
 
 build_instagram_fixture

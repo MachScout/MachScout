@@ -1,7 +1,7 @@
 {{- $siteTitle := .Site.Title -}}
 {{- $pageTitle := .Title -}}
 {{- $title := $siteTitle -}}
-{{- if and $pageTitle (ne $pageTitle $siteTitle) (not (strings.Contains $pageTitle $siteTitle)) -}}
+{{- if and (not .IsHome) $pageTitle (ne $pageTitle $siteTitle) (not (strings.Contains $pageTitle $siteTitle)) -}}
   {{- $title = printf "%s | %s" $pageTitle $siteTitle -}}
 {{- end -}}
 {{- $description := .Params.description | default .Params.summary | default .Site.Params.description -}}
@@ -17,6 +17,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAFBFC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#22262B" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&amp;display=swap">
 <title>{{ $title }}</title>
 {{ with $description }}<meta name="description" content="{{ . | plainify }}">{{ end }}
 <link rel="canonical" href="{{ $canonical }}">
@@ -33,7 +36,7 @@
 {{- if $destination.isExternal }}
 <meta name="robots" content="noindex,follow">
 {{- end }}
-<style>:root { --font-body: {{ .Site.Params.fonts.body | safeCSS }}; --font-heading: {{ .Site.Params.fonts.heading | safeCSS }}; --font-mono: {{ .Site.Params.fonts.mono | safeCSS }}; }</style>
+<style>:root { --font-body: {{ .Site.Params.fonts.body | safeCSS }}; --font-heading: {{ .Site.Params.fonts.heading | safeCSS }}; --font-brand: {{ .Site.Params.fonts.brand | safeCSS }}; --font-mono: {{ .Site.Params.fonts.mono | safeCSS }}; }</style>
 <script>
   (function () {
     var saved = null;

@@ -1,7 +1,7 @@
 baseURL = "https://machscout.github.io/"
 
 # website title
-title = "Dmytro Hladkyi"
+title = "MachScout | Dmytro Hladkyi"
 
 # locale ["en", "zh-CN", "fr", "pl", ...]
 locale = "en"
@@ -50,8 +50,8 @@ capitalizeListTitles = false
     title = ""
 
 [params]
-  title = "Dmytro Hladkyi"
-  description = "Notes on Apple platforms, macOS internals, smart homes, electronics, and engineering practice by Dmytro Hladkyi."
+  title = "MachScout | Dmytro Hladkyi"
+  description = "Personal technical blog by Dmytro Hladkyi: macOS engineering, security research, system internals, smart homes, and electronics."
 
   [params.author]
     name = "Dmytro Hladkyi"
@@ -60,16 +60,17 @@ capitalizeListTitles = false
   [params.fonts]
     body = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     heading = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    brand = '"Cinzel", Georgia, serif'
     mono = '"SFMono-Regular", Consolas, monospace'
 
   [params.header]
     [params.header.title]
       logo = "images/header-logo.png"
-      name = "Dmytro Hladkyi"
+      name = "MachScout"
       typeit = false
 
   [params.app]
-    title = "Dmytro Hladkyi"
+    title = "MachScout | Dmytro Hladkyi"
 
   [params.home]
     [params.home.profile]
