@@ -1,0 +1,44 @@
+{{- /*
+  Static embed for a post on X, rendered from a copy saved in the page bundle
+  by scripts/fetch-tweet.py (tweets/<id>.json plus avatar and photos). Pages
+  never load X's widget script, never depend on X at build time, show no live
+  counters, and follow the site's light/dark theme. Each post links to itself;
+  a quoted post links to the quoted post.
+
+  Usage:
+    {{< tweet id="1234567890" >}}                one post
+    {{< tweet ids="111 222 333" >}}             a thread, in the given order
+*/ -}}
+{{- $ids := slice -}}
+{{- with .Get "ids" -}}
+  {{- $ids = split (replace (strings.TrimSpace .) "," " ") " " | complement (slice "") -}}
+{{- else -}}
+  {{- $ids = slice (strings.TrimSpace (.Get "id")) -}}
+{{- end -}}
+{{- $posts := slice -}}
+{{- range $ids -}}
+  {{- if not (findRE `^[0-9]+$` .) -}}
+    {{- errorf "tweet shortcode: id must be a numeric post ID in %s" $.Page.File.Path -}}
+  {{- end -}}
+  {{- $file := $.Page.Resources.GetMatch (printf "tweets/%s.json" .) -}}
+  {{- if not $file -}}
+    {{- errorf "tweet shortcode: tweets/%s.json not found in %s; run scripts/fetch-tweet.py %s %s" . $.Page.File.Path . $.Page.File.Dir -}}
+  {{- end -}}
+  {{- $posts = $posts | append ($file | transform.Unmarshal) -}}
+{{- end -}}
+{{- if eq (len $posts) 1 }}
+{{- $post := index $posts 0 }}
+<figure class="tweet-card">
+  <blockquote class="tweet-card__post" cite="{{ $post.url }}">
+    {{- partial "media/tweet-post.html" (dict "page" .Page "post" $post "mode" "post" "first" true) -}}
+  </blockquote>
+</figure>
+{{- else }}
+<figure class="tweet-card tweet-card--thread">
+  {{- range $index, $post := $posts }}
+  <blockquote class="tweet-card__post tweet-card__post--thread" cite="{{ $post.url }}">
+    {{- partial "media/tweet-post.html" (dict "page" $.Page "post" $post "mode" "thread" "first" (eq $index 0)) -}}
+  </blockquote>
+  {{- end }}
+</figure>
+{{- end }}

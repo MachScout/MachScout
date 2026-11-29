@@ -1,0 +1,3 @@
+{"id": "111", "url": "https://x.com/example_user/status/111", "date": "2025-01-14",
+ "user": {"name": "Example Person", "handle": "example_user", "verified": true, "avatar": "tweets/avatar-example_user.png"},
+ "text": "First in thread.", "links": [], "media": []}

@@ -1,0 +1,75 @@
+{{- /*
+  One post inside a tweet card.
+  mode: "post" (standalone, date in the footer), "quoted" (nested, compact),
+  or "thread" (avatar rail joined to the next post, date in the header).
+  first: show the X mark (posts and the first post of a thread).
+*/ -}}
+{{- $page := .page -}}
+{{- $post := .post -}}
+{{- $mode := .mode | default "post" -}}
+{{- $quoted := eq $mode "quoted" -}}
+{{- $thread := eq $mode "thread" -}}
+{{- $date := time.AsTime $post.date -}}
+{{- $label := printf "Post by %s on X, %s" $post.user.name (time.Format "January 2, 2006" $date) -}}
+{{- $avatar := $page.Resources.GetMatch $post.user.avatar -}}
+{{- if not $avatar -}}
+  {{- errorf "tweet shortcode: avatar %q not found in %s" $post.user.avatar $page.File.Path -}}
+{{- end -}}
+{{- $size := cond $quoted 24 48 -}}
+{{- $avatarHTML := printf `<img class="tweet-card__avatar" src="%s" width="%d" height="%d" alt="" loading="lazy" decoding="async">` $avatar.RelPermalink $size $size -}}
+{{- $text := htmlEscape $post.text -}}
+{{- range $post.links -}}
+  {{- $text = replace $text (htmlEscape .display) (printf `<a href="%s" rel="noopener">%s</a>` (htmlEscape .url) (htmlEscape .display)) -}}
+{{- end -}}
+{{- $text = replace $text "\n" "<br>" -}}
+{{- if $thread }}
+<div class="tweet-card__rail">{{ $avatarHTML | safeHTML }}</div>
+<div class="tweet-card__content">
+{{- end }}
+<header class="tweet-card__author">
+  {{- if not $thread }}
+  {{ $avatarHTML | safeHTML }}
+  {{- end }}
+  <span class="tweet-card__names">
+    <span class="tweet-card__name-row">
+      {{- if $quoted }}
+      <a class="tweet-card__name tweet-card__stretched" href="{{ $post.url }}" rel="noopener" aria-label="Quoted post by {{ $post.user.name }} on X">{{ $post.user.name }}</a>
+      {{- else }}
+      <span class="tweet-card__name">{{ $post.user.name }}</span>
+      {{- end }}
+      {{- if $post.user.verified }}
+      <svg class="tweet-card__badge" viewBox="0 0 24 24" role="img" aria-label="Verified account"><circle cx="12" cy="12" r="10"></circle><path d="m7.5 12.2 3 3 6-6.4"></path></svg>
+      {{- end }}
+    </span>
+    <span class="tweet-card__handle">@{{ $post.user.handle }}</span>
+    {{- if $thread }}
+    <span class="tweet-card__date"><a class="tweet-card__stretched" href="{{ $post.url }}" rel="noopener" aria-label="{{ $label }}"><time datetime="{{ $post.date }}">{{ time.Format "Jan 2, 2006" $date }}</time></a></span>
+    {{- end }}
+  </span>
+  {{- if .first }}
+  {{ partial "icon.html" (dict "name" "x") }}
+  {{- end }}
+</header>
+{{- with $post.text }}
+<p class="tweet-card__text">{{ $text | safeHTML }}</p>
+{{- end }}
+{{- range $index, $item := $post.media }}
+  {{- $image := $page.Resources.GetMatch $item.src -}}
+  {{- if not $image -}}
+    {{- errorf "tweet shortcode: media %q not found in %s" $item.src $page.File.Path -}}
+  {{- end }}
+<img class="tweet-card__media" src="{{ $image.RelPermalink }}"{{ with $item.width }} width="{{ . }}"{{ end }}{{ with $item.height }} height="{{ . }}"{{ end }} alt="{{ $item.alt | default (printf "Image %d attached to the post by %s" (add $index 1) $post.user.name) }}" loading="lazy" decoding="async">
+{{- end }}
+{{- with $post.quoted }}
+<div class="tweet-card__quote">
+  {{- partial "media/tweet-post.html" (dict "page" $page "post" . "mode" "quoted") -}}
+</div>
+{{- end }}
+{{- if eq $mode "post" }}
+<footer class="tweet-card__footer">
+  <a class="tweet-card__stretched" href="{{ $post.url }}" rel="noopener" aria-label="{{ $label }}"><time datetime="{{ $post.date }}">{{ time.Format "Jan 2, 2006" $date }}</time></a>
+</footer>
+{{- end }}
+{{- if $thread }}
+</div>
+{{- end -}}

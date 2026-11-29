@@ -67,8 +67,9 @@ assert_file "$javascript"
 assert_contains "$javascript" 'aria-current'
 assert_contains "$javascript" 'data-lightbox-trigger'
 assert_contains "$javascript" 'data-carousel-slide'
-if ! grep -F '.article-featured--hero{border-radius:.4rem}' "$stylesheet" >/dev/null; then
-  printf 'article hero images must preserve their intrinsic aspect ratio\n' >&2
+# The hero keeps its intrinsic aspect ratio and shows the page through transparent covers.
+if ! grep -E '\.article-featured--hero\{border-radius:\.4rem;background:(transparent|0 0)\}' "$stylesheet" >/dev/null; then
+  printf 'article hero images must preserve their aspect ratio and have no background\n' >&2
   exit 1
 fi
 grep -E '\.article__content h4\{[^}]*font-size:1\.3rem;[^}]*font-weight:700' "$stylesheet" >/dev/null

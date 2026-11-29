@@ -15,6 +15,7 @@ assert_contains "$page" 'alt="Fixture diagram"'
 assert_contains "$page" '<figcaption>Diagram caption.</figcaption>'
 assert_contains "$page" '<a class="media-lightbox__trigger" href="/posts/local-article/media.svg" data-lightbox-trigger data-lightbox-src="/posts/local-article/media.svg"'
 assert_contains "$page" 'aria-label="Open Fixture diagram fullscreen"'
+assert_contains "$raster_page" '<figure class="media-figure" style="--media-max-width: 22rem;">'
 assert_contains "$page" 'class="media-carousel" data-carousel aria-label="Fixture gallery"'
 assert_contains "$page" 'aria-roledescription="carousel">'
 assert_not_contains "$page" 'aria-roledescription="carousel" tabindex="0"'
@@ -75,6 +76,7 @@ assert_build_fails() {
 
 assert_build_fails invalid-media-image image
 assert_build_fails invalid-media-image-alt image
+assert_build_fails invalid-media-image-width image
 assert_build_fails invalid-media-video video
 assert_build_fails invalid-media-video-poster video
 assert_build_fails invalid-media-youtube-id youtube

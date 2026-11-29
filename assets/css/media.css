@@ -220,3 +220,161 @@
 @media (max-width: 44rem) {
   .media-lightbox { padding: 3.5rem 0.75rem 1rem; }
 }
+
+.tweet-card {
+  width: min(100%, 34rem);
+  margin: 1.75rem 0;
+}
+
+.article__content .tweet-card__post {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1.15rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 0.15s ease;
+}
+
+.article__content .tweet-card__post:hover { border-color: var(--color-muted); }
+
+.tweet-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  line-height: 1.25;
+}
+
+.tweet-card__avatar {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-code);
+}
+
+.tweet-card__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.3rem;
+  min-width: 0;
+}
+
+.tweet-card__name { font-weight: 700; color: var(--color-text); }
+.article__content a.tweet-card__name { color: var(--color-text); text-decoration: none; }
+.tweet-card__handle { color: var(--color-muted); }
+.tweet-card__name-row { display: inline-flex; align-items: center; gap: 0.2rem; min-width: 0; }
+.tweet-card__post > .tweet-card__author .tweet-card__names { flex-direction: column; align-items: flex-start; }
+
+.tweet-card__badge {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.tweet-card__badge circle { fill: #1D9BF0; }
+.tweet-card__badge path { fill: none; stroke: #FFFFFF; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.tweet-card__author > .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: auto;
+  align-self: flex-start;
+  fill: currentColor;
+  stroke: none;
+}
+
+.article__content .tweet-card__text {
+  margin: 0.8rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tweet-card__text a { position: relative; z-index: 1; }
+
+.tweet-card__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.tweet-card__quote {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease;
+}
+
+.tweet-card__quote:hover { background: var(--color-code); }
+.tweet-card__quote .tweet-card__author { gap: 0.4rem; }
+.tweet-card__quote .tweet-card__avatar { width: 1.5rem; height: 1.5rem; }
+.article__content .tweet-card__quote .tweet-card__text { margin-top: 0.4rem; font-size: 0.98rem; }
+
+.tweet-card__footer {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.article__content .tweet-card__footer a { color: var(--color-muted); text-decoration: none; }
+
+/* Thread: posts share one card, avatars are joined by a line. */
+.tweet-card--thread {
+  padding: 0.35rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+
+.article__content .tweet-card__post--thread {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding: 0.65rem 1.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.article__content .tweet-card__post--thread:hover { background: var(--color-code); }
+.tweet-card__rail { position: relative; }
+
+.tweet-card__post--thread:not(:last-child) .tweet-card__rail::after {
+  content: "";
+  position: absolute;
+  top: 3.3rem;
+  bottom: calc(-1.3rem + 0.3rem);
+  left: calc(50% - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-border);
+}
+
+.tweet-card__content .tweet-card__author { align-items: flex-start; }
+.tweet-card__date { color: var(--color-muted); }
+.tweet-card__date::before { content: "·"; margin-right: 0.3rem; }
+.article__content .tweet-card__date a { color: var(--color-muted); text-decoration: none; }
+.article__content .tweet-card__content .tweet-card__text { margin-top: 0.2rem; font-size: 1rem; }
+
+/* Stretch each post's link over its card; the quote sits above the outer link. */
+.tweet-card__stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.tweet-card__stretched:focus-visible { outline: 0; }
+.tweet-card__stretched:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: 2px; }

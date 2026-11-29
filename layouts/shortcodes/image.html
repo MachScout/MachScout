@@ -17,7 +17,14 @@
 {{- $isProcessable := and (eq $resource.ResourceType "image") (in (slice "avif" "gif" "jpeg" "jpg" "png" "webp") $resource.MediaType.SubType) -}}
 {{- $class := strings.TrimSpace (.Get "class") -}}
 {{- $caption := strings.TrimSpace (.Get "caption") -}}
-<figure class="media-figure{{ with $class }} {{ . }}{{ end }}">
+{{- $style := "" -}}
+{{- with strings.TrimSpace (.Get "maxWidth") -}}
+  {{- if eq (len (findRE "^[0-9]+([.][0-9]+)?(px|rem|em|vw|%)$" .)) 0 -}}
+    {{- errorf "image shortcode: maxWidth %q is invalid in %s" . $.Page.File.Path -}}
+  {{- end -}}
+  {{- $style = printf "--media-max-width: %s;" . | safeCSS -}}
+{{- end -}}
+<figure class="media-figure{{ with $class }} {{ . }}{{ end }}"{{ with $style }} style="{{ . }}"{{ end }}>
   <a class="media-lightbox__trigger" href="{{ $resource.RelPermalink }}" data-lightbox-trigger data-lightbox-src="{{ $resource.RelPermalink }}" data-lightbox-alt="{{ if $decorative }}{{ else }}{{ $alt }}{{ end }}"{{ with $caption }} data-lightbox-caption="{{ . }}"{{ end }} aria-label="{{ if $decorative }}Open image fullscreen{{ else }}Open {{ $alt }} fullscreen{{ end }}">
     <img class="media-frame{{ if $isPNG }} media-frame--png{{ end }}{{ if $isPhoto }} media-frame--photo{{ end }}" src="{{ $resource.RelPermalink }}"{{ if $isProcessable }} width="{{ $resource.Width }}" height="{{ $resource.Height }}"{{ end }} alt="{{ if $decorative }}{{ else }}{{ $alt }}{{ end }}">
   </a>
