@@ -61,9 +61,18 @@ Use the media shortcodes with page resources:
 {{< video src="demo.mp4" poster="poster.png" ratio="16/9" maxWidth="64rem" caption="A short demonstration." >}}
 
 {{< youtube id="dQw4w9WgXcQ" title="Descriptive video title" >}}
+
+{{< tweet id="2102133359455424709" >}}
+{{< tweet ids="111 222 333" >}}
 ```
 
-`image` requires meaningful `alt` text unless `decorative="true"`; `video` accepts an optional local poster, `ratio`, and `maxWidth` up to the 64rem wide-media space; `youtube` requires both an ID and accessible title.
+`image` requires meaningful `alt` text unless `decorative="true"` and accepts an optional `maxWidth` (for example `maxWidth="20rem"`) for tall or small screenshots; `video` accepts an optional local poster, `ratio`, and `maxWidth` up to the 64rem wide-media space; `youtube` requires both an ID and accessible title. `tweet` renders a static copy of a post on X, created once with:
+
+```bash
+python3 scripts/fetch-tweet.py https://x.com/user/status/123 content/posts/my-post-title
+```
+
+The script saves `tweets/<id>.json`, the avatar, photos, and any quoted post into the bundle. The card shows the date but no likes or reposts, links to the post as a whole, and never loads X's scripts. Pass `ids` with several fetched posts to show a thread in one card, in the given order; each post links to itself.
 
 ## Appearance
 

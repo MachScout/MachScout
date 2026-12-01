@@ -15,6 +15,7 @@ assert_contains "$page" 'alt="Fixture diagram"'
 assert_contains "$page" '<figcaption>Diagram caption.</figcaption>'
 assert_contains "$page" '<a class="media-lightbox__trigger" href="/posts/local-article/media.svg" data-lightbox-trigger data-lightbox-src="/posts/local-article/media.svg"'
 assert_contains "$page" 'aria-label="Open Fixture diagram fullscreen"'
+assert_contains "$raster_page" '<figure class="media-figure" style="--media-max-width: 22rem;">'
 assert_contains "$page" 'class="media-carousel" data-carousel aria-label="Fixture gallery"'
 assert_contains "$page" 'aria-roledescription="carousel">'
 assert_not_contains "$page" 'aria-roledescription="carousel" tabindex="0"'
@@ -46,12 +47,15 @@ assert_contains "$raster_page" 'class="media-frame media-frame--png"'
 assert_contains "$raster_page" 'width="1200" height="675" alt="Fixture raster photograph"'
 assert_contains "$raster_page" 'sizes="(min-width: 50rem) 48rem, calc(100vw - 2rem)"'
 assert_contains "$stylesheet" '.article__content>.media-figure,.article__content>.video-card{width:min(100%,var(--media-max-width,100%))'
+assert_contains "$stylesheet" '.article__content>.media-figure{margin-inline:auto}'
 assert_contains "$stylesheet" '.media-carousel__slide[hidden]{display:none}'
 assert_contains "$stylesheet" '.media-carousel__slide .media-lightbox__trigger{width:min(100%,96vh,58.6667rem);aspect-ratio:4/3;margin-inline:auto}'
 assert_contains "$stylesheet" '.media-carousel__slide .media-frame{width:100%;height:100%;border:0;border-radius:0;object-fit:contain}'
 assert_contains "$stylesheet" '.media-lightbox[open]'
 assert_contains "$stylesheet" '.media-lightbox__controls[hidden]{display:none}'
 assert_contains "$stylesheet" '.video-card>video{height:auto}'
+assert_contains "$stylesheet" '.media-figure--bare .media-frame{border:0;border-radius:0;background:0 0}'
+assert_contains "$stylesheet" ':root[data-theme=dark] .media-figure--bare .media-frame{filter:none}'
 assert_not_contains "$stylesheet" 'margin-left:-8rem'
 assert_not_contains "$stylesheet" 'max-width:none;margin-left:-8rem'
 
@@ -75,6 +79,7 @@ assert_build_fails() {
 
 assert_build_fails invalid-media-image image
 assert_build_fails invalid-media-image-alt image
+assert_build_fails invalid-media-image-width image
 assert_build_fails invalid-media-video video
 assert_build_fails invalid-media-video-poster video
 assert_build_fails invalid-media-youtube-id youtube

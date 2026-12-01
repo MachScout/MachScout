@@ -13,3 +13,5 @@ name = "featured-image"
 Raster fixture article content.
 
 {{< image src="raster-cover.png" alt="Fixture raster photograph" >}}
+
+{{< image src="raster-cover.png" alt="Narrow fixture photograph" maxWidth="22rem" >}}

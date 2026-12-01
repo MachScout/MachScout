@@ -1,0 +1,36 @@
+{
+  "id": "2102133359455424709",
+  "url": "https://x.com/patrickwardle/status/2102133359455424709",
+  "date": "2026-09-21",
+  "user": {
+    "name": "Patrick Wardle",
+    "handle": "patrickwardle",
+    "verified": true,
+    "avatar": "tweets/avatar-patrickwardle.png"
+  },
+  "text": "And once a Mac is exploited, you can interact with any of the users \"connected\" devices also running Muse.\n\n ...meaning you remotely task their mobile (iOS) Muse client ...invisibly 📲🔓👀\n\nWhat can you do? Welll, some very neat iOS stuff!",
+  "links": [],
+  "media": [
+    {
+      "type": "photo",
+      "width": 878,
+      "height": 367,
+      "alt": "",
+      "src": "tweets/2102133359455424709-media-1.png"
+    }
+  ],
+  "quoted": {
+    "id": "2102045926474785265",
+    "url": "https://x.com/patrickwardle/status/2102045926474785265",
+    "date": "2026-09-21",
+    "user": {
+      "name": "Patrick Wardle",
+      "handle": "patrickwardle",
+      "verified": true,
+      "avatar": "tweets/avatar-patrickwardle.png"
+    },
+    "text": "Please don't install - it's trivial to turn Muse into the ultimate backdoor 💀👀\n\nYa, as an AI assistant built to manage your Mac, Muse needs broad access to your digital life. \n\nBut serious 0-day flaw(s) can let local malware/attackers invisibly hijack it.\n\nLet me show you. 🧵",
+    "links": [],
+    "media": []
+  }
+}

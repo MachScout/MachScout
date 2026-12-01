@@ -1,0 +1,18 @@
+{
+  "id": "1234567890",
+  "url": "https://x.com/example_user/status/1234567890",
+  "date": "2026-09-21",
+  "user": {"name": "Example Person", "handle": "example_user", "verified": true, "avatar": "tweets/avatar-example_user.png"},
+  "text": "First line & more.\n\nRead example.test/post",
+  "links": [{"display": "example.test/post", "url": "https://example.test/post"}],
+  "media": [{"type": "photo", "width": 16, "height": 9, "alt": "", "src": "tweets/1234567890-media-1.png"}],
+  "quoted": {
+    "id": "999",
+    "url": "https://x.com/other_user/status/999",
+    "date": "2026-09-20",
+    "user": {"name": "Other Person", "handle": "other_user", "verified": false, "avatar": "tweets/avatar-other_user.png"},
+    "text": "Quoted text.",
+    "links": [],
+    "media": []
+  }
+}

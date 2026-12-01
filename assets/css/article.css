@@ -5,7 +5,7 @@
 .article__description { margin: 0 0 1rem; color: var(--color-muted); font-size: 1.125rem; }
 .article .article-card__meta { margin-top: 1rem; }
 .article-hero { width: 100%; margin: 0 0 2.5rem; }
-.article-featured--hero { border-radius: 0.4rem; }
+.article-featured--hero { border-radius: 0.4rem; background: transparent; }
 .table-of-contents { margin: 0 0 2.5rem; border: 1px solid var(--color-border); border-radius: 0.4rem; background: var(--color-surface); font-size: 0.8125rem; }
 .table-of-contents__summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; list-style: none; text-transform: uppercase; cursor: pointer; }
 .table-of-contents__summary::-webkit-details-marker { display: none; }

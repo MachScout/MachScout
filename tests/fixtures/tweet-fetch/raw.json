@@ -1,0 +1,67 @@
+{
+  "__typename": "Tweet",
+  "id_str": "42",
+  "created_at": "2026-09-21T20:30:00.000Z",
+  "text": "Emoji first 📲🔓 then a link https://t.co/abc &amp; more https://t.co/media",
+  "display_text_range": [
+    0,
+    56
+  ],
+  "entities": {
+    "urls": [
+      {
+        "url": "https://t.co/abc",
+        "expanded_url": "https://example.test/post",
+        "display_url": "example.test/post",
+        "indices": [
+          27,
+          43
+        ]
+      }
+    ],
+    "media": [
+      {
+        "url": "https://t.co/media",
+        "indices": [
+          55,
+          73
+        ]
+      }
+    ]
+  },
+  "mediaDetails": [
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.twimg.com/media/abc.png",
+      "original_info": {
+        "width": 878,
+        "height": 367
+      },
+      "ext_alt_text": "A table"
+    }
+  ],
+  "user": {
+    "name": "Example Person",
+    "screen_name": "example_user",
+    "is_blue_verified": true,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.png"
+  },
+  "favorite_count": 331,
+  "conversation_count": 12,
+  "quoted_tweet": {
+    "id_str": "41",
+    "created_at": "2026-09-21T14:42:57.000Z",
+    "text": "Quoted 🧵",
+    "display_text_range": [
+      0,
+      9
+    ],
+    "entities": {},
+    "user": {
+      "name": "Other Person",
+      "screen_name": "other_user",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2/b_normal.jpg"
+    },
+    "favorite_count": 36398
+  }
+}
