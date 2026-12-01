@@ -7,7 +7,7 @@ categories = ["macOS"]
 description = "A short note on why granting TCC permissions on macOS is so painful for users and developers, and why Apple keeps it that way."
 summary = "Why macOS makes you grant powerful permissions in System Settings, why there is no way to request them all at once, and what macOS 27.3 changes for AI agents."
 toc = true
-featuredImageAlt = "Sketch of a MacBook showing a permission sheet, surrounded by camera, microphone, folder, screen recording, keyboard, and accessibility icons, each connected to the Mac through a padlock. On the left, the site’s capybara mascot in a detective hat holds a laptop with a check mark; on the right, a capybara in a hood and a bandit mask reaches out with a crowbar"
+featuredImageAlt = "Cartoon titled Why Is macOS TCC So Weird? Permissions, privacy & macOS 27.3. A capybara in a detective hat hands folder, screen, and accessibility permission cards to a capybara guard in a booth with a padlock and a barrier, while a masked capybara behind a bush reaches for a ring of permission keys held by a friendly AI robot"
 +++
 
 ## TL;DR
@@ -76,6 +76,8 @@ It doesn't stop at the Mac. Once Muse on a Mac is compromised, the attacker can 
 Apple noticed. In an [October 2 developer notice](https://developer.apple.com/news/?id=p6zjojqw), it warned that the risk of broad Full Disk Access grows as AI agents become more capable and autonomous, and promised additional controls. These arrived on November 16, 2026, in [macOS 27.3 beta 2](https://developer.apple.com/news/?id=oqng0zjk), and they are the reason the onboarding gets even longer.
 
 ## What changes in macOS 27.3
+
+{{< image src="macos-27-3-onboarding.webp" class="media-figure--bare" alt="Cartoon of a capybara in a detective hat going through a roped-off course: find the app, flip the permission switches, unlock each padlock one by one, confirm with Touch ID, and finally reach an exhausted capybara holding a Permission granted dialog under a finish banner" >}}
 
 Here is what macOS 27.3 beta 2 changes:
 

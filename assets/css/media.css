@@ -217,6 +217,10 @@
 :root[data-theme="dark"] .media-frame--photo:hover,
 :root[data-theme="dark"] .media-frame--photo:focus { filter: brightness(1); }
 
+/* Transparent illustrations: no frame, matte, or dark-theme dimming. */
+.media-figure--bare .media-frame { border: 0; border-radius: 0; background: transparent; }
+:root[data-theme="dark"] .media-figure--bare .media-frame { filter: none; }
+
 @media (max-width: 44rem) {
   .media-lightbox { padding: 3.5rem 0.75rem 1rem; }
 }
