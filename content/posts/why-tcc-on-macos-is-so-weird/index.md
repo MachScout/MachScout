@@ -16,7 +16,7 @@ featuredImageAlt = "Cartoon titled Why Is macOS TCC So Weird? Permissions, priva
 - I see three main reasons behind this: root can rewrite the authorization database, so the grant has to be a real user action in System Settings; Apple wants users to see and review which apps already have access; and AI agents that collect every permission become a way in for everyone else.
 - macOS 27.3 makes it stricter still. Turning on Full Disk Access or the new System & App Protection Override now takes four steps and a separate confirmation for every capability.
 - TCC bypasses are found all the time, so TCC protects you less from malware and more from apps that want more data than they need.
-- If you build Mac apps, permission onboarding is part of your product.
+- If you build Mac apps and deploy them without MDM, permission onboarding is part of your product.
 
 ## Introduction
 
@@ -105,57 +105,42 @@ Here is what turning on Full Disk Access for Terminal looks like in macOS 27.3 b
 
 The new **System & App Protection Override** pane works the same way. Notice who is already waiting in the list: ChatGPT and Claude. The suggested alternative is to choose specific apps the requester may control. The review sheet adds two more items: **Control Your Mac, Apps, and Settings** and **Read and Monitor Everything**, which warns that the app can see everything you type, including passwords.
 
-{{< carousel label="Granting System & App Protection Override in macOS 27.3 beta 2" caption="System & App Protection Override in macOS 27.3 beta 2, with ChatGPT and Claude in the list." >}}
+Granting the override is not the end of it. In the same pane, you pick which apps the requester may control, and for each of them you choose whether it can do so **At Any Time** or has to **Ask First**.
+
+{{< carousel label="Granting System & App Protection Override in macOS 27.3 beta 2" caption="System & App Protection Override in macOS 27.3 beta 2: three steps to allow it, then a choice for every app it may control." >}}
   {{< carousel-image src="override-choose-apps.webp" alt="System & App Protection Override pane listing Autodesk Fusion, ChatGPT, and Claude as Not Allowed, with a sheet titled Choose Apps for zoom.us.app to Control" caption="Step 1: macOS suggests choosing specific apps to control instead." >}}
   {{< carousel-image src="override-review-locked.webp" alt="Sheet saying Your Mac will not be able to protect your data from zoom.us.app, with five locked items including Control Your Mac, Apps, and Settings and Read and Monitor Everything" caption="Step 2: five capabilities to confirm one by one." >}}
   {{< carousel-image src="override-review-unlocked.webp" alt="The same sheet with all five items unlocked and the Allow System & App Protection Override button enabled" caption="Step 3: all items unlocked, the override can be allowed." >}}
-{{< /carousel >}}
-
-Granting the override is not the end of it. In the same pane, you pick which apps the requester may control, and for each of them you choose whether it can do so **At Any Time** or has to **Ask First**.
-
-{{< carousel label="Choosing which apps Claude can control in macOS 27.3 beta 2" caption="Per-app control in macOS 27.3 beta 2: Claude may control UTM, but only after asking." >}}
-  {{< carousel-image src="override-app-list.webp" alt="System & App Protection Override pane with a Claude.app sheet: Choose when this app can control each app that appears here as you would. UTM.app is listed with Ask First selected" caption="Each app the requester may control is listed separately." >}}
-  {{< carousel-image src="override-ask-first.webp" alt="Pop-up menu next to UTM.app with two options: Ask First, which is selected, and At Any Time" caption="Ask First or At Any Time, per app." >}}
+  {{< carousel-image src="override-app-list.webp" alt="System & App Protection Override pane with a Claude.app sheet: Choose when this app can control each app that appears here as you would. UTM.app is listed with Ask First selected" caption="Step 4: each app the requester may control is listed separately." >}}
+  {{< carousel-image src="override-ask-first.webp" alt="Pop-up menu next to UTM.app with two options: Ask First, which is selected, and At Any Time" caption="Step 5: Ask First or At Any Time, per app." >}}
 {{< /carousel >}}
 
 The goal is that users grant these permissions consciously. The price is that every app needing them gets an even longer onboarding.
 
 ## Why can't an app request all permissions at once?
 
-Mobile developers can request permissions right inside the app. Why can't a Mac app ask for everything it needs in one flow?
-<!-- TODO(check): iOS also shows one prompt per permission. Did you mean in-app prompts in general, or Android's multi-permission request? -->
+Why can't a Mac app ask for everything it needs in one flow? Because there is no API for that. Each of these permissions is a separate switch in System Settings, and each switch is a separate change that the user has to make and confirm. To see why nothing finer can be built around it, we need one more piece of the authorization database: authorization plugins.
 
-The reason is the same authorization database from the first reason. The current architecture simply doesn't support a batch request. Moreover, the authorization prompt itself knows only which rule is being changed. Its generic part still just says that "Privacy & Security is trying to modify your system settings", whether a permission is being added or removed and whatever app it is for. In macOS 27.3, Apple puts the app name and the action in the prompt's title (you can see it in the last Full Disk Access screenshot above), but that is extra text on top of the old mechanism, not a new API.
+An authorization plugin is a bundle in `/Library/Security/SecurityAgentPlugins` that adds its own mechanism to rules in the authorization database. When `authd` evaluates such a rule, it runs the plugin, and the plugin can show its own UI and decide whether to allow the operation. This is how privilege elevation products work: they let standard users perform selected admin tasks, such as installing apps or changing certain settings, without knowing an admin password.
 
-You can see how little the authorization layer knows in the system log. This command shows every authorization right `authd` granted in the last hour (use `log stream` with the same predicate to watch it live while you flip a switch):
+The problem is what the plugin gets to see. When the user changes a permission such as Full Disk Access or Accessibility, the plugin has no way to tell which app the change is for. It can't even target a dedicated rule, because these permissions don't have one. Turning on the switch runs the same general rules every time:
 
-```bash
-log show --last 1h --info --style compact \
-  --predicate 'process == "authd" AND eventMessage CONTAINS "authorizing right"'
-```
+- `system.preferences`
+- `system.preferences.security`
+- `com.apple.DiskManagement.reserveKEK`
+- `system.services.directory.configure`
 
-Here is what it printed on macOS 27.3 beta 2 after one confirmation in **Privacy & Security** (shortened):
+Some permissions do have rules of their own, so a plugin can at least tell which kind of permission is being changed, but not for which app. A privilege elevation product can't allow "Screen Recording for Zoom" and nothing else. Once the user may change privacy settings, they can add any app to any list.
 
-```text
-authd: UID 501 authenticated as user <user> (UID 501) for right 'system.preferences'
-authd: Succeeded authorizing right 'system.preferences' by client '/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex'
-authd: Succeeded authorizing right 'system.preferences.security' by client '/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex'
-authd: Succeeded authorizing right 'com.apple.DiskManagement.reserveKEK' by client '/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex'
-authd: Succeeded authorizing right 'system.services.directory.configure' by client '/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex'
-authd: Succeeded authorizing right 'system.preferences' by client '/System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc'
-```
+So if you build a security product like this, you have to monitor changes after the permissions have already been granted. To make that easier, macOS 15.4 added [TCC modification events to Endpoint Security](https://mjtsai.com/blog/2025/03/28/macos-15-4-adds-tcc-events-to-endpoint-security) (`ES_EVENT_TYPE_NOTIFY_TCC_MODIFY`). Security products can observe TCC changes as they happen and react, for example by revoking an unexpected grant. But they still can't approve one specific change in advance. Note that an Endpoint Security client itself [must have Full Disk Access](https://developer.apple.com/documentation/endpointsecurity/es_new_client(_:_:)).
 
-The log names the rights and the client, the Privacy & Security extension of System Settings, but not the permission or the app. An authorization rule covers a kind of operation, not a specific permission for a specific app.
-
-This is a very old API, and it heavily limits what you can build on top of it. Say you make a privilege elevation product that lets standard users perform selected admin tasks. You can't elevate "Screen Recording for Zoom". The finest grain you get is "may change privacy settings", and once the user can do that, they can add any app to any list. All you can do is check afterwards what they actually added.
-
-That is exactly what macOS 15.4 made possible: Apple added [TCC modification events to Endpoint Security](https://mjtsai.com/blog/2025/03/28/macos-15-4-adds-tcc-events-to-endpoint-security) (`ES_EVENT_TYPE_NOTIFY_TCC_MODIFY`). Security products can now observe TCC changes after they happen and react, for example by revoking an unexpected grant. But they still can't approve one specific change in advance. And there is a catch: an Endpoint Security client itself [must have Full Disk Access](https://developer.apple.com/documentation/endpointsecurity/es_new_client(_:_:)), so every security product starts with the same onboarding as everyone else.
+The one way to grant specific permissions to specific apps selectively is MDM: administrators can pre-approve them with a privacy preferences (PPPC) profile, and users never see the System Settings flow. Accessibility is the exception. In macOS 26.2, Apple [deprecated the Accessibility key](https://github.com/apple/device-management/blob/f878dea98f/mdm/profiles/com.apple.TCC.configuration-profile-policy.yaml#L155-L160) in these profiles and said it would stop working in macOS 27.0. In the end, macOS 27 [kept the key but softened it](https://developer.apple.com/documentation/devicemanagement/privacypreferencespolicycontrol/services-data.dictionary): the user gets a notification for each app and can change the setting in System Settings, so MDM can no longer set up Accessibility on its own.
 
 ## Security and vulnerabilities
 
 If you follow Apple CVEs or security researchers even a little, you've probably noticed that TCC bypasses are found all the time, and they are relatively cheap. Even Apple values them less and less: according to Csaba Fitzl, the Apple Security Bounty [cut the reward](https://9to5mac.com/2025/12/02/apple-security-bounties-slashed-as-mac-malware-grows/) for a full TCC bypass from $30,500 to $5,000, and for a single TCC category from $5,000–10,000 to $1,000.
 
-How often they turn up is easy to see from Fitzl's own feed. In January 2025, he kept a running count of the macOS vulnerabilities he found: between January 14 and 17 alone there were three TCC bypasses and a SIP bypass, bringing the year's total to five.
+How often they turn up is easy to see from Csaba's own feed. In January 2025, he kept a running count of the macOS vulnerabilities he found: between January 14 and 17 alone there were three TCC bypasses and a SIP bypass, bringing the year's total to five.
 
 {{< tweet ids="1879142052052840578 1879307155838582830 1879650425198309379 1880280080074829884" >}}
 <!-- TODO(source): add a link if you have data on black-market prices for TCC bypasses. -->
@@ -164,9 +149,11 @@ You might think that, in that case, TCC makes no sense at all. But it protects p
 
 Malware will always find a way around any protection. The only question is the price.
 
+Apple keeps raising that price. In macOS 27, the user's `TCC.db` [moved](https://x.com/theevilbit/status/2066443202479976461) from `~/Library/Application Support/com.apple.TCC/` to a protected system container under `/private/var/containers/Data/ProtectedSystem/`. Even an app with Full Disk Access can no longer read or change it there, which should make TCC much harder to tamper with.
+
 ## What this means for developers
 
-If your app is deployed through MDM, administrators can pre-approve some permissions with a privacy preferences (PPPC) profile, and users never see this flow. Even that is shrinking: macOS 27 [no longer lets MDM grant Accessibility](https://support.apple.com/guide/deployment/depd567c9ffa/web) this way. If you ship directly to users, everything is on them, and onboarding is part of your product. A few things that help:
+If your app is deployed through MDM, administrators can pre-approve most of these permissions with a PPPC profile (except Accessibility since macOS 27), and users never see this flow. If you ship directly to users, everything is on them, and onboarding is part of your product. A few things that help:
 
 - **Open the exact pane.** Instead of "go to System Settings", open the right page with a URL such as `x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles` (Full Disk Access) or `?Privacy_Accessibility`. These URLs are not documented and occasionally change between releases, so test them on every new macOS version.
 - **Check whether access was granted, and react when it is.** For Accessibility, use [`AXIsProcessTrustedWithOptions`](https://developer.apple.com/documentation/applicationservices/1459186-axisprocesstrustedwithoptions). For Screen Recording, use [`CGPreflightScreenCaptureAccess`](https://developer.apple.com/documentation/coregraphics/cgpreflightscreencaptureaccess()). There is no public API for Full Disk Access, so apps usually try to read a file that only FDA can open and treat failure as "not granted".
@@ -176,4 +163,6 @@ If your app is deployed through MDM, administrators can pre-approve some permiss
 
 ## Conclusion
 
-Apple is trying to build a system that protects users and gives them a better understanding of the permissions they grant. But it makes life harder, first of all, for honest developers building tools for users, and for the users themselves.
+Apple has done a lot of good work here. TCC gives users real control over what their apps can see and do, shows them who already has access, and keeps getting harder to bypass. That is genuinely useful, especially now that AI agents ask for everything at once.
+
+The same protections also make the Mac harder to use. Users have to click through more screens to set up the apps they rely on, and developers have to spend real effort on onboarding just to get the access their apps need. Both sides pay for the security, and it is worth keeping that cost in mind when building for macOS.
