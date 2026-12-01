@@ -50,11 +50,15 @@ sudo security authorizationdb write system.preferences.datetime allow
 
 So if granting a TCC permission were only a matter of passing an authorization check, an attacker with root privileges could change the auth db so that the request to modify TCC.db is approved automatically, and then collect every permission they want.
 
+{{< image src="authorization-database.webp" class="media-figure--bare" maxWidth="36rem" alt="A hand turns on a privacy setting while a screwdriver changes a separate authorization rule; a blue permission key flows from Settings into the TCC database, with a plug-in symbol on the rule card" caption="Changing an authorization rule can remove its password check, but it does not grant TCC access by itself. That still requires a deliberate action in System Settings." >}}
+
 That's why Apple took this step: it closed the hole, but made life harder for users and developers. The grant has to come from a real user action inside System Settings, not from a prompt that anyone with root can answer.
 
 ### 2. Keeping granted permissions under control
 
 Apple wants users to know which permissions their apps have. That's why, when you grant a permission to a new app, you also see every other app that already has it, and you can revoke it from the ones you no longer trust.
+
+{{< image src="permission-review.webp" class="media-figure--bare" maxWidth="36rem" alt="A capybara reviews app permissions, removes an access key from a suspicious app, and sees a calendar reminder to review old access" caption="Permission lists and reminders help users review access and revoke it when they stop trusting an app." >}}
 
 Newer versions of macOS go further and remind you about permissions you granted a long time ago. Since macOS 15 Sequoia, apps that capture the screen without the system window picker trigger a [monthly reminder](https://9to5mac.com/2024/08/14/macos-sequoia-screen-recording-prompt-monthly/) that asks whether the app should keep access. macOS also shows a notification with how many times an app has accessed your screen and system audio in the past 30 days, which is another strong nudge to revoke a permission you no longer need.
 <!-- TODO(source): add the macOS version that introduced the 30-day screen access notification. -->
@@ -66,6 +70,8 @@ Newer versions of macOS go further and remind you about permissions you granted 
 ### 3. AI agents and their vulnerabilities
 
 Many AI agents, such as Meta's Muse, ask for every permission they can get, often without a real need for all of them.
+
+{{< image src="ai-agent-keys.webp" class="media-figure--bare" maxWidth="36rem" alt="A happy capybara user at a laptop offers a ring of folder, microphone, and drive keys to a friendly AI robot asking with open hands; a bandana-wearing capybara only peeks from behind a bush." caption="A user considers an AI agent's request for access while an attacker watches from the bushes." >}}
 
 [Patrick Wardle](https://x.com/patrickwardle) (from [Objective-See](https://objective-see.org)) has shown how dangerous that is. In September 2026, he found a hole in Muse that let any other program on the Mac quietly take control of it, without any special privileges. As his [proof of concept](https://github.com/pwardle/not-a-mused) puts it, "Muse's access can potentially become the attacker's access." In other words, malware that TCC would stop on its own can borrow the permissions the user already granted to the agent.
 

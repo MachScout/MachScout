@@ -10,6 +10,9 @@
   margin-right: 0;
 }
 
+/* Images narrowed with maxWidth sit in the middle of the column. */
+.article__content > .media-figure { margin-inline: auto; }
+
 .media-frame, .video-card > video, .video-card > iframe {
   display: block;
   width: 100%;
